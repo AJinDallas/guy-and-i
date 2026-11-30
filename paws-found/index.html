@@ -436,6 +436,25 @@
       .follow-btn.on{background:var(--teal);color:#fff}
       .remove-btn{border:1.5px solid var(--line2);background:transparent;color:var(--ink3);border-radius:999px;padding:8px 12px;font-weight:700;font-size:.8rem;min-height:40px}
       .remove-btn.armed{border-color:var(--coral);background:var(--coral-soft);color:var(--ink)}
+      .report-btn{border:1.5px solid var(--line2);background:transparent;color:var(--ink3);border-radius:999px;padding:8px 12px;font-weight:700;font-size:.8rem;min-height:40px}
+      /* report sheet: same bottom-sheet pattern as Ask Nibs */
+      .mod-sheet{position:absolute;left:0;right:0;bottom:0;z-index:45;background:var(--surface);border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.4);max-height:82%;display:none;flex-direction:column;overflow:hidden}
+      .mod-sheet.open{display:flex}
+      .mod-head{display:flex;align-items:flex-start;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+      .mod-head h3{margin:0;font-size:1.05rem}
+      .mod-head p{margin:2px 0 0;color:var(--ink2);font-size:.85rem}
+      .mod-close{margin-left:auto;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;width:34px;height:34px;font-size:1rem;cursor:pointer;flex:none}
+      .mod-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px}
+      .mod-label{font-weight:700;margin:0 0 4px}
+      .mod-reasons{display:flex;flex-direction:column;gap:8px}
+      .reason-btn{text-align:left;border:1.5px solid var(--line2);background:var(--surface2);color:var(--ink);border-radius:12px;padding:11px 12px;font-weight:700;font-size:.9rem;cursor:pointer}
+      .reason-btn.sel{border-color:var(--coral);background:var(--coral-soft)}
+      .mod-block{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;color:var(--ink2);cursor:pointer;margin-top:4px}
+      .mod-submit{border:none;background:var(--coral);color:#fff;border-radius:999px;padding:12px;font-weight:700;font-size:.95rem;cursor:pointer;margin-top:6px}
+      .mod-note{color:var(--ink3);font-size:.8rem;line-height:1.4;margin:4px 0 0}
+      .mod-email{display:block;text-align:center;text-decoration:none;border:1.5px solid var(--coral);color:var(--ink);border-radius:999px;padding:11px 8px;font-weight:700;font-size:.92rem;margin-top:10px}
+      .mod-unblock{border:1.5px solid var(--line2);background:transparent;color:var(--ink3);border-radius:999px;padding:6px 10px;font-weight:700;font-size:.78rem;cursor:pointer}
+      .mod-blocked-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
       .react{border:1.5px solid var(--line2);background:var(--surface2);color:var(--ink);border-radius:999px;padding:8px 12px;font-weight:700;font-size:.85rem;min-height:40px}
       .react.on{border-color:var(--coral);background:var(--coral-soft)}
       .react.paw{font-size:1.05rem;padding:10px 15px;min-height:44px}
@@ -669,7 +688,19 @@
                     <li><span class="li-ic">💛</span><span><strong>Don't use this to bother anybody</strong> — not animals, not families, not other helpers. Kind only, please.</span></li>
                   </ul>
                 </div>
-                <div class="tos-quote">
+                <div class="tos-sec">
+                <h3>🛡️ Keep the feed safe for everyone</h3>
+                <p>When the shared feed opens, every photo anyone posts can be seen by everybody. So these rules cover the feed, and we mean every one of them:</p>
+                <ul>
+                  <li><span class="li-ic">📷</span><span><strong>Animal photos only.</strong> Posts are for lost and found animals — that is what the feed is for.</span></li>
+                  <li><span class="li-ic">🚫</span><span><strong>No sexually explicit or nude photos — ever.</strong> Not of people, not of animals. No sexual content involving animals, and nothing meant to shock or arouse. This one is absolute.</span></li>
+                  <li><span class="li-ic">💛</span><span><strong>Be kind.</strong> No bullying, threats, slurs, or targeting another person — not in a post, not in a comment, not anywhere here.</span></li>
+                  <li><span class="li-ic">🚫</span><span><strong>No spam, scams, or ads.</strong> No fake rescues, no donation links that are not a real shelter, no selling.</span></li>
+                  <li><span class="li-ic">📍</span><span><strong>No personal information in a post.</strong> No exact home addresses, no phone numbers — the animal's pin is enough.</span></li>
+                </ul>
+                <p style="margin-top:8px">If a post breaks these rules, we can take it down, and someone who keeps breaking them can be blocked from posting. Anyone can report a post with the 🚩 Report button on it — reports go to the Wayward Paws team, and we act on them.</p>
+              </div>
+              <div class="tos-quote">
                   <p>"Just one. Save one, and it's worth it — then one more, and one more."</p>
                 </div>
                 <div class="tos-sec">
@@ -726,6 +757,12 @@
                   <p>Willow the tabby made it home today. Tap to see who's back — when an animal's home, everybody can stop looking.</p>
                 </button>
                 <button class="ghost-btn" id="reopenTerms" type="button" style="align-self:center">📜 Read the Terms of Service again</button>
+              <div class="mini-card" id="safetyCard">
+                <h3>🛡️ Feed safety</h3>
+                <p>Reports you have sent: <strong id="modReportCount">0</strong> · Posters you have blocked: <strong id="modBlockedCount">0</strong></p>
+                <div id="modBlockedList"></div>
+                <p style="margin-top:8px">See something wrong on a post? Tap <strong>🚩 Report</strong> on the card. Reports are saved on this phone until the shared feed opens — tap <a href="mailto:waywardpawshelp@gmail.com?subject=Wayward%20Paws%20feed%20report">Email the team</a> to send one in.</p>
+              </div>
                 <p class="labs-egg" id="labsEgg" style="text-align:center;color:var(--ink3);font-size:.78rem;margin-top:2px;cursor:pointer">✨ Guy and I Labs ✨</p>
               </div>
             </section>
@@ -1206,6 +1243,36 @@
             <!-- Traveling Nibs — he walks across the top of whatever page you're on. -->
             <div class="travel-nibs" id="travelNibs" aria-hidden="true"><img src="" alt=""></div>
             <!-- ASK NIBS — help button + sheet. Nibs is here to help. -->
+            <div class="mod-sheet" id="modSheet" role="dialog" aria-label="Report this post" aria-hidden="true">
+              <div class="mod-head">
+                <div>
+                  <h3 id="modTitle">Report this post 🚩</h3>
+                  <p>It will be hidden from your feed right away.</p>
+                </div>
+                <button class="mod-close" id="modClose" type="button" aria-label="Close report">✕</button>
+              </div>
+              <div class="mod-body">
+                <div id="modForm">
+                  <p class="mod-label">What is wrong with it?</p>
+                  <div class="mod-reasons" id="modReasons">
+                    <button class="reason-btn" type="button" data-reason="Sexually explicit or nude photo">🔞 Sexually explicit or nude photo</button>
+                    <button class="reason-btn" type="button" data-reason="Harassing, threatening, or hateful">😠 Harassing, threatening, or hateful</button>
+                    <button class="reason-btn" type="button" data-reason="Spam, scam, or ad">🚫 Spam, scam, or ad</button>
+                    <button class="reason-btn" type="button" data-reason="Shows someone's personal information">📍 Shows someone's personal information</button>
+                    <button class="reason-btn" type="button" data-reason="Not an animal post / something else">🐾 Not an animal post / something else</button>
+                  </div>
+                  <label class="mod-block"><input type="checkbox" id="modBlockCheck"> Also block this poster — do not show me their posts</label>
+                  <button class="mod-submit" id="modSubmit" type="button">Send report 🚩</button>
+                  <p class="mod-note">Reports are saved on this phone and reviewed by the Wayward Paws team. Nothing is uploaded anywhere until the shared feed opens.</p>
+                </div>
+                <div id="modDone" style="display:none">
+                  <p><strong>Thanks — report saved. 💛</strong></p>
+                  <p>That post is hidden from your feed. Want the team to see it right away? Email it in — the details are already filled in.</p>
+                  <a class="mod-email" id="modEmailLink" href="#">Email the team about this report 📧</a>
+                  <button class="mod-submit" id="modDoneClose" type="button" style="margin-top:10px">Done</button>
+                </div>
+              </div>
+            </div>
             <div class="ask-nibs-sheet" id="askNibsSheet" role="dialog" aria-label="Nibs is here to help" aria-hidden="true">
               <div class="ask-nibs-head">
                 <img src="assets/img-1a09fc17.jpg" alt="Nibs the nebula cat">
@@ -1459,7 +1526,7 @@
     var tabFor = { terms:"home", home:"home", camera:"report", captured:"report", share:"report", map:"map", shelters:"shelters", stories:"stories", records:"records", returned:"returned", feed:"feed", exit:"home" };
 
     /* ---------- terms of service: agree once, remembered ---------- */
-    var TOS_KEY = "waywardpaws.tosAgreed.v1";
+    var TOS_KEY = "waywardpaws.tosAgreed.v2";
     state.tosAgreed = false;
     try { state.tosAgreed = localStorage.getItem(TOS_KEY) === "1"; } catch(e){ state.tosAgreed = false; }
     function rememberAgreement(){
@@ -2989,10 +3056,113 @@
 
     /* ---------- nearby feed: radius, follow, reactions ---------- */
     var feedRadius = 5, feedAround = "home", watchPlace = null; /* watchPlace: {lat, lng, label} — the "another place" you're keeping an eye on */
+    /* ---------- feed safety: report, block, and the safety card ----------
+       Play's user-generated-content rules need three things before a shared
+       feed can go live: terms that define objectionable content, an in-app
+       way to report posts and block posters, and action on reports. There
+       is no feed backend yet, so reports are saved on this phone and the
+       reporter can email them to the team; the same report/block calls
+       will POST to the moderation endpoint once the backend lands. */
+    var MOD_REPORTS_KEY = "waywardpaws.reports.v1";
+    var MOD_BLOCKED_KEY = "waywardpaws.blocked.v1";
+    var MOD_SUPPORT_EMAIL = "waywardpawshelp@gmail.com";
+    function modLoad(key){ try { var v = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+    function modSave(key, v){ try { localStorage.setItem(key, JSON.stringify(v)); } catch(e){} }
+    function modIsBlocked(name){ return modLoad(MOD_BLOCKED_KEY).indexOf(name) !== -1; }
+    var modCurrent = null;
+    var modReason = "";
+    function modOpenSheet(name, card){
+      modCurrent = { name: name, card: card };
+      modReason = "";
+      $("modTitle").textContent = "Report this post 🚩";
+      $("modReasons").querySelectorAll(".reason-btn").forEach(function(b){ b.classList.remove("sel"); });
+      $("modBlockCheck").checked = false;
+      $("modForm").style.display = "";
+      $("modDone").style.display = "none";
+      $("modSheet").classList.add("open");
+      $("modSheet").setAttribute("aria-hidden", "false");
+    }
+    function modCloseSheet(){
+      $("modSheet").classList.remove("open");
+      $("modSheet").setAttribute("aria-hidden", "true");
+      modCurrent = null;
+    }
+    $("modReasons").querySelectorAll(".reason-btn").forEach(function(b){
+      b.addEventListener("click", function(){
+        $("modReasons").querySelectorAll(".reason-btn").forEach(function(x){ x.classList.remove("sel"); });
+        b.classList.add("sel");
+        modReason = b.getAttribute("data-reason") || "";
+      });
+    });
+    $("modClose").addEventListener("click", modCloseSheet);
+    $("modDoneClose").addEventListener("click", modCloseSheet);
+    var modTabbar = document.querySelector(".tabbar");
+    if (modTabbar) modTabbar.addEventListener("click", modCloseSheet);
+    $("modSubmit").addEventListener("click", function(){
+      if (!modCurrent) return;
+      if (!modReason){ toast("Pick a reason first — tap one of the choices above"); return; }
+      var reports = modLoad(MOD_REPORTS_KEY);
+      reports.push({ name: modCurrent.name, reason: modReason, block: $("modBlockCheck").checked, at: new Date().toISOString() });
+      modSave(MOD_REPORTS_KEY, reports);
+      if ($("modBlockCheck").checked){
+        var blocked = modLoad(MOD_BLOCKED_KEY);
+        if (blocked.indexOf(modCurrent.name) === -1){ blocked.push(modCurrent.name); modSave(MOD_BLOCKED_KEY, blocked); }
+      }
+      if (modCurrent.card) modCurrent.card.style.display = "none";
+      var subject = "Wayward Paws report: " + modCurrent.name;
+      var body = "Post reported: " + modCurrent.name + "\nReason: " + modReason + "\nBlocked poster: " + ($("modBlockCheck").checked ? "yes" : "no") + "\nSent from the Wayward Paws app (report saved on this phone).";
+      $("modEmailLink").href = "mailto:" + MOD_SUPPORT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      $("modForm").style.display = "none";
+      $("modDone").style.display = "";
+      renderSafety();
+      applyFeed();
+      toast("Report saved — post hidden from your feed 💛");
+    });
+    /* A Report button on every community card (your own reports already
+       have Remove, so they sit this one out). */
+    function wireModeration(card){
+      if (card.closest("#realFeed")) return;
+      if (card.querySelector(".report-btn")) return;
+      var actions = card.querySelector(".feed-actions");
+      if (!actions) return;
+      var btn = document.createElement("button");
+      btn.className = "report-btn";
+      btn.type = "button";
+      btn.textContent = "🚩 Report";
+      btn.addEventListener("click", function(){
+        modOpenSheet(card.getAttribute("data-name") || "this post", card);
+      });
+      actions.appendChild(btn);
+    }
+    /* Safety card on Home: counts plus unblock. */
+    function renderSafety(){
+      var reports = modLoad(MOD_REPORTS_KEY);
+      var blocked = modLoad(MOD_BLOCKED_KEY);
+      if ($("modReportCount")) $("modReportCount").textContent = reports.length;
+      if ($("modBlockedCount")) $("modBlockedCount").textContent = blocked.length;
+      var list = $("modBlockedList");
+      if (!list) return;
+      if (!blocked.length){ list.innerHTML = '<p style="color:var(--ink3);font-size:.85rem;margin:6px 0 0">Nobody blocked. Posts you report are hidden from your feed right away.</p>'; return; }
+      list.innerHTML = blocked.map(function(n){
+        return '<div class="mod-blocked-row"><span>🚫 ' + n + '</span><button class="mod-unblock" type="button" data-unblock="' + n + '">Unblock</button></div>';
+      }).join("");
+      list.querySelectorAll("[data-unblock]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var name = b.getAttribute("data-unblock");
+          modSave(MOD_BLOCKED_KEY, modLoad(MOD_BLOCKED_KEY).filter(function(x){ return x !== name; }));
+          renderSafety();
+          applyFeed();
+          toast(name + " unblocked — their posts will show again 💛");
+        });
+      });
+    }
+    renderSafety();
     function applyFeed(){
       var shown = 0;
       var watching = (feedAround === "place" && watchPlace);
       document.querySelectorAll(".feed-card").forEach(function(card){
+        var bname = card.getAttribute("data-name");
+        if (bname && modIsBlocked(bname)){ card.style.display = "none"; return; }
         var d = parseFloat(card.getAttribute("data-dist"));
         /* Community examples live outside #realFeed — they belong to
            home, not to the place you're watching, so they sit this one out. */
@@ -3084,6 +3254,7 @@
         if (h && !h.querySelector(".esc1, .esc2")) h.insertAdjacentHTML("beforeend", " " + escapeBadge(esc));
       }
       var fb = card.querySelector(".follow-btn");
+      wireModeration(card);
       if (!fb) return;
       fb.addEventListener("click", function(){
         var on = fb.classList.toggle("on");
