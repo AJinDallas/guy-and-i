@@ -3438,5 +3438,16 @@
      never on app open — the click handler above already loads + polls for it. */
 })();
     </script>
-  </body>
+      <script>
+      /* Service worker: offline safety net for the store build. It never
+         touches reports, photos, or settings — those stay in localStorage. */
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {
+            /* Offline support is a bonus, not a requirement. */
+          });
+        });
+      }
+    </script>
+</body>
 </html>
